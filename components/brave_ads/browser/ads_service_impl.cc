@@ -1384,6 +1384,10 @@ void AdsServiceImpl::MaybeGetOrderPatterns(
                                                   nullptr));
 }
 
+void AdsServiceImpl::ReExtractOrderForTab(int32_t tab_id) {
+  delegate_->ReExtractOrderForTab(tab_id);
+}
+
 void AdsServiceImpl::PurgeOrphanedAdEventsForType(mojom::AdType mojom_ad_type,
                                                   ResultCallback callback) {
   CHECK(mojom::IsKnownEnumValue(mojom_ad_type));
@@ -1534,23 +1538,21 @@ void AdsServiceImpl::NotifyDidCloseTab(int32_t tab_id) {
   }
 }
 
-void AdsServiceImpl::NotifyOrderIdResolved(int32_t tab_id,
-                                           const GURL& extracted_for_url,
-                                           std::optional<std::string> id) {
-  if (bat_ads_client_notifier_remote_.is_bound()) {
-    bat_ads_client_notifier_remote_->NotifyOrderIdResolved(
-        tab_id, extracted_for_url, id);
-  }
-}
-
-void AdsServiceImpl::NotifyOrderValueResolved(
+void AdsServiceImpl::NotifyOrderExtractionHasResolved(
     int32_t tab_id,
     const GURL& extracted_for_url,
+    std::vector<std::string> id_extraction_campaign_ids,
+    std::vector<std::string> value_extraction_campaign_ids,
+    bool id_requested,
+    std::optional<std::string> id,
+    bool value_requested,
     std::optional<std::string> value,
     std::optional<std::string> currency) {
   if (bat_ads_client_notifier_remote_.is_bound()) {
-    bat_ads_client_notifier_remote_->NotifyOrderValueResolved(
-        tab_id, extracted_for_url, value, currency);
+    bat_ads_client_notifier_remote_->NotifyOrderExtractionHasResolved(
+        tab_id, extracted_for_url, id_extraction_campaign_ids,
+        value_extraction_campaign_ids, id_requested, id, value_requested, value,
+        currency);
   }
 }
 

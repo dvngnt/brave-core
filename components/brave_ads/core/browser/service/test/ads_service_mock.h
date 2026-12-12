@@ -123,13 +123,16 @@ class AdsServiceMock : public AdsService {
                const GURL&,
                std::optional<std::string>,
                MaybeGetOrderPatternsCallback));
+  MOCK_METHOD(void, ReExtractOrderForTab, (int32_t));
   MOCK_METHOD(void,
-              NotifyOrderIdResolved,
-              (int32_t, const GURL&, std::optional<std::string>));
-  MOCK_METHOD(void,
-              NotifyOrderValueResolved,
+              NotifyOrderExtractionHasResolved,
               (int32_t,
                const GURL&,
+               std::vector<std::string>,
+               std::vector<std::string>,
+               bool,
+               std::optional<std::string>,
+               bool,
                std::optional<std::string>,
                std::optional<std::string>));
   MOCK_METHOD(void, NotifyOrderExtractionWillNotResolve, (int32_t));
