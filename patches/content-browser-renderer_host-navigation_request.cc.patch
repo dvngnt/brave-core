@@ -1,8 +1,8 @@
 diff --git a/content/browser/renderer_host/navigation_request.cc b/content/browser/renderer_host/navigation_request.cc
-index ce3662c797cbe30fccba77d8fadf697ed07a02d8..4d4fd0e222c545c7c5e57a0c2f0757d051ed3b7b 100644
+index c533bcde6206127c9b6b7ff797c46e8f395f0d37..7a176f5ad9e194d6c1ff41e7fb32ca3c6bd8641b 100644
 --- a/content/browser/renderer_host/navigation_request.cc
 +++ b/content/browser/renderer_host/navigation_request.cc
-@@ -4191,6 +4191,9 @@ void NavigationRequest::OnRequestRedirected(
+@@ -4218,6 +4218,9 @@ void NavigationRequest::OnRequestRedirected(
    }
  
    common_params_->referrer->url = GURL(redirect_info.new_referrer);
@@ -12,7 +12,7 @@ index ce3662c797cbe30fccba77d8fadf697ed07a02d8..4d4fd0e222c545c7c5e57a0c2f0757d0
    common_params_->referrer = Referrer::SanitizeForRequest(
        common_params_->url, *common_params_->referrer);
  
-@@ -6634,7 +6637,10 @@ void NavigationRequest::OnStartChecksComplete(
+@@ -6670,7 +6673,10 @@ void NavigationRequest::OnStartChecksComplete(
    bool is_visible = GetWebContents() &&
                      GetWebContents()->GetVisibility() == Visibility::VISIBLE;
  

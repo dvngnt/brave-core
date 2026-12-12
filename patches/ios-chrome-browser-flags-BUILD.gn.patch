@@ -1,5 +1,5 @@
 diff --git a/ios/chrome/browser/flags/BUILD.gn b/ios/chrome/browser/flags/BUILD.gn
-index 16a086b80b24a587d0965f3408938b4a2e20ec5f..e00bbc27a84fdb9fdf720a82322e0a327bfed712 100644
+index 672f0e7029e42b66ec44607c59d1cecac5d2404f..a1147f96094db7bb036b3f8291a5c7f12f1ca91a 100644
 --- a/ios/chrome/browser/flags/BUILD.gn
 +++ b/ios/chrome/browser/flags/BUILD.gn
 @@ -2,6 +2,7 @@
@@ -10,7 +10,7 @@ index 16a086b80b24a587d0965f3408938b4a2e20ec5f..e00bbc27a84fdb9fdf720a82322e0a32
  import("//ios/build/chrome_build.gni")
  
  source_set("flags") {
-@@ -132,6 +133,7 @@ source_set("flags") {
+@@ -131,6 +132,7 @@ source_set("flags") {
      "//ios/web/common:web_view_creation_util",
      "//ios/web/public",
    ]
