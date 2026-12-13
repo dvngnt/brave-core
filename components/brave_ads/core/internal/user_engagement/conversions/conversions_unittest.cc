@@ -1257,7 +1257,7 @@ TEST_F(BraveAdsConversionsTest,
   test::GetAll(get_all_test_future.GetCallback<bool, const AdEventList&>());
   const auto [success, ad_events] = get_all_test_future.Take();
   ASSERT_TRUE(success);
-  EXPECT_EQ(1U,
+  EXPECT_EQ(1,
             std::ranges::count(ad_events, mojom::ConfirmationType::kConversion,
                                &AdEventInfo::confirmation_type));
   const auto iter =
