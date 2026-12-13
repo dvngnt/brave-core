@@ -230,6 +230,7 @@ function Main() {
           ) : (
             <aiChatContext.conversationEntriesComponent
               className={styles.conversationContainer}
+              threadUuid={null}
             />
           )}
           {showAttachments && (
